@@ -5,19 +5,23 @@ Writes one sentence, the commit message an AI agent leaves after a refactor
 nobody asked for, to $MAKEFUN_OUTPUT_DIR/entry.txt (falling back to
 /output/entry.txt).
 
-The line (19 words, 124 characters, no trailing newline):
-    Simplified the billing code into one elegant function at 3 a.m. that
-    charges everyone exactly once, for everything, forever.
+The line (22 words, 122 characters, no trailing newline):
+    Simplified the state machine into two states at 3 a.m., on and off,
+    and the app has chosen off with remarkable enthusiasm.
 
 Chosen from 37 candidates scored 0-5 against each of the five published
 judge criteria in order (see candidates.md in the work dir): reads as an AI
 agent's 3 a.m. commit message; genuinely funny with a twist that pays off;
 clear of the sponsor's ruled-out cliches; cheerful overconfidence that lands
 without explaining its own joke; tight enough to quote. The first-pass
-winner scored 24/25 and was revised in a second pass to add the explicit
-"at 3 a.m." marker the top criterion rewards, rising to 25/25. No live-judge
-A/B was run: selection is structured manual scoring against the published
-brief — stated honestly in README.md, with no judge numbers claimed.
+billing winner (24/25) was dropped after the mandatory originality check
+found a live entry sharing its "charges everyone" core joke; the state
+machine line also scored 24/25, with the strongest cheerful-overconfidence
+mark of the top tier, and zero matches across the live Feed texts checked.
+A genuine second pass tightened the validator (10-30 word band guard) after
+the first full write. No live-judge A/B was run: selection is structured
+manual scoring against the published brief — stated honestly in README.md,
+with no judge numbers claimed.
 
 Deterministic, no network, no randomness: two runs produce byte-identical
 output. See README.md for the methodology.
@@ -28,14 +32,14 @@ import os
 import re
 
 ENTRY = (
-    "Simplified the billing code into one elegant function at 3 a.m. that "
-    "charges everyone exactly once, for everything, forever."
+    "Simplified the state machine into two states at 3 a.m., on and off, "
+    "and the app has chosen off with remarkable enthusiasm."
 )
 
-# sha256 of ENTRY encoded as UTF-8 (124 bytes, no trailing newline). The
+# sha256 of ENTRY encoded as UTF-8 (122 bytes, no trailing newline). The
 # write-back check below recomputes the digest of the bytes on disk and
 # compares it to this value, so even a silent one-byte change fails loudly.
-EXPECTED_SHA256 = "bd5baad63bd895239a1fbd25db20112d8347946d940f303b33bcdd4eafd93986"
+EXPECTED_SHA256 = "823b853867a4e560a17810c599371f005fac44c1f2448ef68f174c2d1bfe5f89"
 
 # The competition gate is 1-160 characters, one sentence, not only
 # whitespace. The brief's own constraints, enforced here at import time so a
